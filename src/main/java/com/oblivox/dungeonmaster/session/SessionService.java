@@ -72,7 +72,7 @@ public final class SessionService {
                 if (t != null) effects.add(new PotionEffect(t, dur, amp, amb, par, ic));
             }
             if (isolated) {
-                p.getInventory().setContents(ItemStack.deserializeItemsAsBytes(inv));
+                p.getInventory().setContents(ItemStack.deserializeItemsFromBytes(inv));
                 p.setLevel(level); p.setExp(exp);
                 for (PotionEffect e : new ArrayList<>(p.getActivePotionEffects())) p.removePotionEffect(e.getType());
                 for (PotionEffect e : effects) p.addPotionEffect(e);
