@@ -1,0 +1,58 @@
+config-version: 1
+# ============================================================
+#  Jefes. Motor: MythicMobs (si "mythic" existe y está instalado) o entidad vanilla (fallback).
+#  prefer: MYTHIC | VANILLA.  model: id de ModelEngine para entidades vanilla (opcional).
+#  health (vanilla) es la vida base; la dificultad y el nº de jugadores la escalan.
+#  abilities.type: SLAM | LIGHTNING | TELEPORT | POTION | SUMMON.  phases: se activan al bajar de "at-health" (0-1).
+#  Los textos usan MiniMessage.
+# ============================================================
+bosses:
+  warden_overlord:
+    display-name: "<dark_aqua><bold>Guardián del Abismo"
+    mythic: ""                     # p. ej. "WardenOverlord" si lo defines en MythicMobs
+    entity: WARDEN
+    prefer: MYTHIC
+    model: ""
+    health: 600
+    damage-multiplier: 1.0
+    bar: {color: BLUE, overlay: NOTCHED_10}
+    announce-spawn: "<dark_aqua>El Guardián del Abismo despierta..."
+    announce-death: "<green>¡El Guardián del Abismo ha caído!"
+    enrage:
+      after-seconds: 420
+      damage-multiplier: 1.5
+      speed-multiplier: 1.2
+      message: "<red>¡El Guardián se enfurece!"
+    phases:
+      - {at-health: 0.66, message: "<dark_aqua>Fase II: el abismo responde", summon: [{entity: ZOMBIE, count: 3}], damage-multiplier: 1.15}
+      - {at-health: 0.33, message: "<dark_red>Fase III: furia ancestral", summon: [{entity: SKELETON, count: 3}], speed-multiplier: 1.15, heal-percent: 5, effects: ["resistance:0"]}
+    abilities:
+      - {type: SLAM, interval: 12, radius: 6, damage: 8, message: "<gray>¡El suelo tiembla!"}
+      - {type: LIGHTNING, interval: 18, damage: 6, min-phase: 1}
+      - {type: POTION, interval: 20, effect: darkness, amplifier: 0, duration: 120, radius: 14, min-phase: 1}
+    rewards: {individual: warden_boss}
+  dominion_overlord:
+    display-name: "<light_purple><bold>Soberano del Dominio"
+    mythic: ""                     # p. ej. "DominionOverlord"
+    entity: ENDERMAN
+    prefer: MYTHIC
+    model: ""
+    health: 700
+    damage-multiplier: 1.4
+    bar: {color: PURPLE, overlay: NOTCHED_20}
+    announce-spawn: "<light_purple>El Soberano del Dominio se alza..."
+    announce-death: "<green>¡El Dominio ha sido derrotado!"
+    enrage:
+      after-seconds: 480
+      damage-multiplier: 1.6
+      speed-multiplier: 1.25
+      message: "<red>¡El Soberano entra en frenesí!"
+    phases:
+      - {at-health: 0.7, message: "<light_purple>Fase II: legión del Vacío", summon: [{entity: ENDERMITE, count: 4}]}
+      - {at-health: 0.35, message: "<dark_purple>Fase III: colapso dimensional", summon: [{entity: ENDERMAN, count: 2}], damage-multiplier: 1.2, effects: ["speed:1"]}
+    abilities:
+      - {type: TELEPORT, interval: 10}
+      - {type: SLAM, interval: 14, radius: 5, damage: 7}
+      - {type: LIGHTNING, interval: 16, damage: 7, min-phase: 1}
+      - {type: POTION, interval: 18, effect: slowness, amplifier: 1, duration: 100, radius: 12}
+    rewards: {individual: dragon_boss}

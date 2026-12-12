@@ -1,0 +1,156 @@
+# ============================================================
+#  WARDEN'S ABYSS  -  plantilla incluida de DungeonMaster Pro (OblivoxDev)
+#  Tema: Ciudad Ancestral / Deep Dark. 100 % bloques vanilla: se construye por código, sin schematics de terceros.
+#  Integraciones opcionales: si usas MythicMobs/ModelEngine/ItemsAdder, rellena "mythic:", "model:" o los ids de bosses.yml/rewards.yml;
+#  si no están instalados se usan automáticamente los enemigos y objetos vanilla (fallback).
+#  Coordenadas de sala: relativas a la esquina mínima exterior; el suelo es y=0, de pie y=1; el interior va de 1..tamaño.
+#  Puedes duplicarla, editarla, desactivarla (enabled: false) o restablecerla con /dungeon editor reset warden_abyss.
+# ============================================================
+display-name: "<dark_aqua>Warden's Abyss"
+description:
+  - "<gray>Una ciudad ancestral hundida en la Deep Dark."
+  - "<gray>Salas de combate, pasadizos secretos, tesoros y un Guardián."
+type: NORMAL
+enabled: true
+template: true
+icon: SCULK_SHRIEKER
+players: {min: 1, max: 4}
+default-difficulty: normal
+
+requirements:
+  permission: ""            # p. ej. dungeonmaster.dungeon.warden_abyss
+  key: warden_key           # llave de entrada (keys.yml)
+  key-mode: EACH            # EACH | LEADER
+  level: 0
+  cost: 0
+  cost-mode: EACH
+
+death:
+  mode: LIVES               # RESPAWN | SPECTATOR | LIVES
+  lives: 3
+  respawn-at-checkpoint: true
+  revive-on-room-clear: true
+  revive: {enabled: true, item: GOLDEN_APPLE}   # /dungeon revive <jugador> consume este objeto
+  penalty: {xp-percent: 0, money: 0}
+
+# Sobrescrituras de protecciones solo para esta mazmorra (opcional)
+protections:
+  ender-pearls: false
+  commands:
+    allowlist: [dungeon, dm, dungeons, msg, tell, reply, r, pc]
+
+rewards:
+  completion: warden_completion
+  no-death: warden_nodeath
+  chest-default: warden_chest
+  wave: wave_reward
+
+sequence:
+  mode: FIXED               # FIXED | RANDOM | PROCEDURAL (RANDOM usa entrance/pool/count/final)
+  corridor-length: 6
+  corridor-material: DEEPSLATE_BRICKS
+  fixed: [entrance, hall_of_echoes, treasure_hall, catacombs, puzzle_hall, shrine, abyss_arena]
+
+rooms:
+  entrance:
+    type: ENTRANCE
+    size: [16, 6, 16]
+    materials: {floor: DEEPSLATE_TILES, wall: DEEPSLATE_BRICKS, ceiling: DEEPSLATE_BRICKS, door: REINFORCED_DEEPSLATE, light: OCHRE_FROGLIGHT}
+    objective: NONE
+    checkpoint: true
+    spawn: [8.5, 1, 8.5]
+    decor:
+      - {box: [1, 0, 1, 4, 0, 4], material: SCULK}
+      - {box: [11, 0, 11, 16, 0, 16], material: SCULK}
+      - {box: [8, 1, 1, 8, 1, 1], material: SCULK_CATALYST}
+
+  hall_of_echoes:
+    type: COMBAT
+    size: [22, 7, 22]
+    materials: {floor: COBBLED_DEEPSLATE, wall: DEEPSLATE_BRICKS, ceiling: DEEPSLATE_TILES, door: REINFORCED_DEEPSLATE, light: OCHRE_FROGLIGHT}
+    objective: KILL_ALL
+    spawn: [2.5, 1, 11.5]
+    mobs:
+      - {entity: ZOMBIE, count: 4}          # añade "mythic: NombreMythic" para usar MythicMobs
+      - {entity: SKELETON, count: 2}
+    decor:
+      - {box: [5, 1, 5, 5, 6, 5], material: DEEPSLATE_BRICKS}
+      - {box: [5, 1, 18, 5, 6, 18], material: DEEPSLATE_BRICKS}
+      - {box: [18, 1, 5, 18, 6, 5], material: DEEPSLATE_BRICKS}
+      - {box: [18, 1, 18, 18, 6, 18], material: DEEPSLATE_BRICKS}
+    secret:                                  # sala secreta: clic derecho en el bloque disparador abre el pasadizo norte
+      room: hidden_vault
+      trigger: [4, 2, 1]
+      trigger-material: CHISELED_DEEPSLATE
+
+  hidden_vault:
+    type: SECRET
+    size: [10, 5, 10]
+    materials: {floor: CALCITE, wall: DEEPSLATE_TILES, ceiling: DEEPSLATE_TILES, light: OCHRE_FROGLIGHT}
+    objective: NONE
+    chests:
+      - {pos: [5, 1, 5], table: warden_secret_chest}
+    decor:
+      - {box: [4, 0, 4, 6, 0, 6], material: SCULK}
+
+  treasure_hall:
+    type: TREASURE
+    size: [14, 5, 14]
+    materials: {floor: POLISHED_DEEPSLATE, wall: DEEPSLATE_BRICKS, ceiling: DEEPSLATE_BRICKS, door: REINFORCED_DEEPSLATE, light: OCHRE_FROGLIGHT}
+    objective: NONE
+    chests:
+      - {pos: [3, 1, 7], table: warden_treasure}
+      - {pos: [12, 1, 7], table: warden_treasure}
+
+  catacombs:
+    type: COMBAT
+    size: [26, 7, 26]
+    materials: {floor: COBBLED_DEEPSLATE, wall: DEEPSLATE_BRICKS, ceiling: DEEPSLATE_TILES, door: REINFORCED_DEEPSLATE, light: OCHRE_FROGLIGHT}
+    objective: WAVES
+    spawn: [2.5, 1, 13.5]
+    waves:
+      - delay: 4
+        mobs: [{entity: ZOMBIE, count: 5}, {entity: SKELETON, count: 2}]
+      - delay: 4
+        mobs: [{entity: SKELETON, count: 4}, {entity: SPIDER, count: 3}]
+      - delay: 5
+        mobs: [{entity: WITHER_SKELETON, count: 3}, {entity: ZOMBIE, count: 4}]
+    decor:
+      - {box: [8, 1, 8, 8, 6, 8], material: DEEPSLATE_BRICKS}
+      - {box: [8, 1, 19, 8, 6, 19], material: DEEPSLATE_BRICKS}
+      - {box: [19, 1, 8, 19, 6, 8], material: DEEPSLATE_BRICKS}
+      - {box: [19, 1, 19, 19, 6, 19], material: DEEPSLATE_BRICKS}
+
+  puzzle_hall:
+    type: PUZZLE
+    size: [18, 6, 18]
+    materials: {floor: DEEPSLATE_TILES, wall: DEEPSLATE_BRICKS, ceiling: DEEPSLATE_BRICKS, door: REINFORCED_DEEPSLATE, light: OCHRE_FROGLIGHT}
+    objective: TRIGGERS               # pisa las tres placas para abrir la puerta
+    trigger-material: POLISHED_BLACKSTONE_PRESSURE_PLATE
+    triggers: [[3, 1, 3], [15, 1, 3], [9, 1, 15]]
+    decor:
+      - {box: [9, 1, 9, 9, 3, 9], material: CHISELED_DEEPSLATE}
+
+  shrine:
+    type: CHECKPOINT
+    size: [12, 5, 12]
+    materials: {floor: POLISHED_DEEPSLATE, wall: DEEPSLATE_BRICKS, ceiling: DEEPSLATE_BRICKS, door: REINFORCED_DEEPSLATE, light: OCHRE_FROGLIGHT}
+    objective: NONE
+    checkpoint: true
+    decor:
+      - {box: [5, 0, 5, 8, 0, 8], material: SCULK}
+
+  abyss_arena:
+    type: BOSS
+    size: [32, 12, 32]
+    materials: {floor: DEEPSLATE_TILES, wall: BLACKSTONE, ceiling: DEEPSLATE, light: OCHRE_FROGLIGHT}
+    objective: BOSS
+    boss: warden_overlord             # definido en bosses.yml
+    boss-pos: [16.5, 1, 16.5]
+    spawn: [3.5, 1, 16.5]
+    decor:
+      - {box: [8, 1, 8, 8, 9, 8], material: DEEPSLATE_BRICKS}
+      - {box: [8, 1, 25, 8, 9, 25], material: DEEPSLATE_BRICKS}
+      - {box: [25, 1, 8, 25, 9, 8], material: DEEPSLATE_BRICKS}
+      - {box: [25, 1, 25, 25, 9, 25], material: DEEPSLATE_BRICKS}
+      - {box: [14, 0, 14, 19, 0, 19], material: SCULK}

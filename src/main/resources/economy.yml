@@ -1,0 +1,6 @@
+config-version: 1
+# Proveedor: AUTO (Vault y luego PlayerPoints), VAULT, PLAYERPOINTS. No hay economía interna.
+enabled: true
+provider: AUTO
+# Si no hay proveedor y una mazmorra/llave tiene precio: false = el precio se ignora; true = la acción se rechaza
+require-provider-for-prices: false

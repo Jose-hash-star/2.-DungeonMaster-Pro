@@ -1,0 +1,14 @@
+config-version: 1
+# Las integraciones son opcionales; el plugin arranca sin ninguna de ellas.
+integrations:
+  mythicmobs:  {enabled: true}
+  modelengine: {enabled: true}
+  itemsadder:  {enabled: true}
+  vault:       {enabled: true}
+  playerpoints: {enabled: true}
+  placeholderapi: {enabled: true}   # solo detección en v1.0.0
+  worldedit:   {enabled: true}      # solo detección en v1.0.0
+  worldguard:  {enabled: true}      # solo detección en v1.0.0
+  luckperms:   {enabled: true}      # los permisos funcionan por la API estándar de Bukkit
+  citizens:    {enabled: true}      # solo detección en v1.0.0
+  protocollib: {enabled: true}      # no se usa

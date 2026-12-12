@@ -1,0 +1,3 @@
+config-version: 1
+# Idioma activo: es | en | (cualquier archivo languages/<codigo>.yml que crees)
+language: es

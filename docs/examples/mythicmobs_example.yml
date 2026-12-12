@@ -1,0 +1,12 @@
+# MythicMobs/<tu-carpeta>/WardenOverlord.yml  (ejemplo mínimo; las habilidades las gestiona MythicMobs)
+WardenOverlord:
+  Type: WARDEN
+  Display: '&3&lGuardián del Abismo'
+  Health: 600
+  Damage: 20
+# bosses.yml:
+#   warden_overlord:
+#     mythic: "WardenOverlord"
+#     entity: WARDEN          # fallback si MythicMobs no está
+#     model: ""               # id de ModelEngine para la versión vanilla (opcional)
+# Un enemigo normal de una sala: {entity: ZOMBIE, mythic: "MiEsbirro", count: 4}

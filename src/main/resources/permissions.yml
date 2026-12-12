@@ -1,0 +1,21 @@
+config-version: 1
+# Nodos de permiso. Puedes renombrarlos aquí (los nodos por defecto están declarados en plugin.yml;
+# si usas nodos propios, concédelos con tu plugin de permisos, p. ej. LuckPerms).
+nodes:
+  use: dungeonmaster.use
+  join: dungeonmaster.join
+  party: dungeonmaster.party
+  finder: dungeonmaster.finder
+  queue: dungeonmaster.queue
+  stats: dungeonmaster.stats
+  keys: dungeonmaster.keys
+  keys.shop: dungeonmaster.keys.shop
+  keys.daily: dungeonmaster.keys.daily
+  admin: dungeonmaster.admin
+  admin.reload: dungeonmaster.admin.reload
+  admin.backup: dungeonmaster.admin.backup
+  admin.keys: dungeonmaster.admin.keys
+  admin.rewards: dungeonmaster.admin.rewards
+  admin.season: dungeonmaster.admin.season
+  editor: dungeonmaster.editor
+  bypass: dungeonmaster.bypass

@@ -1,0 +1,7 @@
+# Ejemplo de integración con ItemsAdder (opcional)
+# 1) En keys.yml, usa el id de ItemsAdder en una llave:
+#   warden_key:
+#     itemsadder: "oblivox:warden_key"     # si el id no existe o ItemsAdder falta se usa "material"
+# 2) En rewards.yml, entrega un objeto de ItemsAdder con fallback vanilla:
+#   - {type: ITEMSADDER, item: "oblivox:warden_blade", fallback: NETHERITE_SWORD, amount: 1, chance: 4}
+# 3) Los ids se validan en el momento de la entrega; si no son válidos se registra un aviso y se usa el fallback.

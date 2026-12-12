@@ -1,0 +1,16 @@
+config-version: 1
+# Permisos de grupo: LEADER (solo el líder) o ALL (cualquier miembro)
+permissions:
+  invite: LEADER
+  kick: LEADER
+  select-dungeon: LEADER
+  start: LEADER
+  ready-check: LEADER
+  modifiers: LEADER
+chat:
+  format: "<dark_gray>[<gold>Grupo<dark_gray>] <white><player><gray>: <white><message>"
+matchmaking:
+  enabled: true
+  fill-timeout-seconds: 20   # tiempo máximo de espera para completar un grupo si ya se alcanzó el mínimo
+finder:
+  enabled: true

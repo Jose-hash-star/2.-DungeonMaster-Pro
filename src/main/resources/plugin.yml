@@ -1,0 +1,90 @@
+name: DungeonMasterPro
+version: '${version}'
+main: com.oblivox.dungeonmaster.DungeonMasterPlugin
+api-version: '1.21'
+author: OblivoxDev
+description: DungeonMaster Pro - Premium dungeon plugin by OblivoxDev (instances, parties, bosses, keys, rewards, seasons).
+load: POSTWORLD
+softdepend: [MythicMobs, ModelEngine, ItemsAdder, Vault, PlayerPoints, PlaceholderAPI, WorldEdit, WorldGuard, LuckPerms, Citizens, ProtocolLib]
+commands:
+  dungeon:
+    description: DungeonMaster Pro main command
+    aliases: [dm, dungeons]
+    usage: /dungeon help
+  pc:
+    description: Party chat
+    usage: /pc <message>
+permissions:
+  dungeonmaster.use:
+    description: Browse and list dungeons
+    default: true
+  dungeonmaster.join:
+    description: Join and start dungeons
+    default: true
+  dungeonmaster.party:
+    description: Use the party system
+    default: true
+  dungeonmaster.finder:
+    description: Use the party finder
+    default: true
+  dungeonmaster.queue:
+    description: Use matchmaking
+    default: true
+  dungeonmaster.stats:
+    description: View statistics and rankings
+    default: true
+  dungeonmaster.keys:
+    description: List keys
+    default: true
+  dungeonmaster.keys.shop:
+    description: Buy keys
+    default: true
+  dungeonmaster.keys.daily:
+    description: Claim the daily key
+    default: true
+  dungeonmaster.admin.reload:
+    description: Reload configuration
+    default: op
+  dungeonmaster.admin.backup:
+    description: Manage backups
+    default: op
+  dungeonmaster.admin.keys:
+    description: Give keys and manage loot chests
+    default: op
+  dungeonmaster.admin.rewards:
+    description: Inspect and reissue reward transactions
+    default: op
+  dungeonmaster.admin.season:
+    description: Manage seasons
+    default: op
+  dungeonmaster.editor:
+    description: Use the dungeon editor
+    default: op
+  dungeonmaster.bypass:
+    description: Bypass dungeon protections (commands, teleport, gamemode)
+    default: op
+  dungeonmaster.admin:
+    description: All administrative features
+    default: op
+    children:
+      dungeonmaster.admin.reload: true
+      dungeonmaster.admin.backup: true
+      dungeonmaster.admin.keys: true
+      dungeonmaster.admin.rewards: true
+      dungeonmaster.admin.season: true
+      dungeonmaster.editor: true
+      dungeonmaster.bypass: true
+  dungeonmaster.*:
+    description: Everything
+    default: op
+    children:
+      dungeonmaster.use: true
+      dungeonmaster.join: true
+      dungeonmaster.party: true
+      dungeonmaster.finder: true
+      dungeonmaster.queue: true
+      dungeonmaster.stats: true
+      dungeonmaster.keys: true
+      dungeonmaster.keys.shop: true
+      dungeonmaster.keys.daily: true
+      dungeonmaster.admin: true

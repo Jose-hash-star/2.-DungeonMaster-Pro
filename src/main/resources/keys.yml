@@ -1,0 +1,94 @@
+config-version: 1
+# ============================================================
+#  Llaves. type: DUNGEON (entrada a mazmorras) | LOOT (abrir cofres de botín con /dungeon keys lootchest set)
+#  Siete rarezas configurables. "itemsadder" es opcional: si está vacío o ItemsAdder no está, se usa "material".
+#  Las llaves crafteadas no caducan. No hay pagos con dinero real.
+# ============================================================
+rarities:
+  COMMON:    {display: "Común",      color: "<white>"}
+  UNCOMMON:  {display: "Poco común", color: "<green>"}
+  RARE:      {display: "Rara",       color: "<aqua>"}
+  EPIC:      {display: "Épica",      color: "<light_purple>"}
+  LEGENDARY: {display: "Legendaria", color: "<gold>"}
+  MYTHIC:    {display: "Mítica",     color: "<red>"}
+  GOD:       {display: "Divina",     color: "<dark_red><bold>"}
+
+keys:
+  starter_key:
+    type: DUNGEON
+    rarity: COMMON
+    name: "Llave del Iniciado"
+    description: ["<gray>Abre mazmorras sencillas."]
+    material: TRIPWIRE_HOOK
+    custom-model-data: 0
+    itemsadder: ""
+    dungeons: []                # vacío = compatible con cualquier mazmorra
+    consume: true
+    expire-days: -1             # -1 = no caduca
+    permission: ""
+    max-uses: -1                # usos totales por jugador (-1 = ilimitado)
+    price: 100                  # precio en tienda (0 = no se vende)
+  warden_key:
+    type: DUNGEON
+    rarity: RARE
+    name: "Llave del Abismo"
+    description: ["<gray>Abre <aqua>Warden's Abyss<gray>."]
+    material: ECHO_SHARD
+    itemsadder: ""              # p. ej. "oblivox:warden_key"
+    dungeons: [warden_abyss]
+    consume: true
+    expire-days: 30
+    price: 500
+  dragon_key:
+    type: DUNGEON
+    rarity: EPIC
+    name: "Llave del Dominio"
+    description: ["<gray>Abre <light_purple>The End - Dragon's Dominion<gray>."]
+    material: ENDER_EYE
+    itemsadder: ""
+    dungeons: [dragon_dominion]
+    consume: true
+    expire-days: 30
+    price: 1500
+  abyss_loot_key:
+    type: LOOT
+    rarity: LEGENDARY
+    name: "Llave de Botín Abisal"
+    description: ["<gray>Abre cofres de botín <gold>abisales<gray>."]
+    material: HEAVY_CORE
+    itemsadder: ""
+    consume: true
+    price: 0
+  dominion_loot_key:
+    type: LOOT
+    rarity: MYTHIC
+    name: "Llave de Botín del Dominio"
+    description: ["<gray>Abre cofres de botín del <red>Dominio<gray>."]
+    material: NETHER_STAR
+    itemsadder: ""
+    consume: true
+    price: 0
+  divine_loot_key:
+    type: LOOT
+    rarity: GOD
+    name: "Llave Divina"
+    description: ["<gray>Solo para eventos y sorteos."]
+    material: BEACON
+    itemsadder: ""
+    consume: true
+    price: 0
+
+daily-reward:
+  enabled: true
+  cooldown-hours: 24
+  key: starter_key
+  amount: 1
+
+shop:
+  enabled: true
+
+# Recetas (formas de 3x3). Crea una llave de cada tipo con ingredientes vanilla.
+crafting:
+  starter_key:
+    shape: ["III", " S ", " S "]
+    ingredients: {I: IRON_INGOT, S: STICK}

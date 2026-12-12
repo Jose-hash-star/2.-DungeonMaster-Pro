@@ -1,0 +1,128 @@
+config-version: 1
+# ============================================================
+#  Tablas de recompensas.
+#  mode: CHANCE   -> cada entrada se tira de forma independiente con "chance" (0-100 %)
+#  mode: WEIGHTED -> se eligen "rolls" entradas según "weight"
+#  type: ITEM | ITEMSADDER (item: "namespace:id", fallback: MATERIAL) | MONEY | XP | KEY | COMMAND
+#  amount admite "N" o "A-B". La dificultad multiplica cantidades (reward-multiplier).
+#  Las recompensas se entregan por transacciones persistentes: nunca se duplican, ni siquiera tras un fallo.
+# ============================================================
+allow-commands: false   # COMMAND ejecuta comandos de consola: actívalo solo si confías en tus tablas
+
+tables:
+  starter_completion:
+    mode: CHANCE
+    entries:
+      - {type: ITEM, item: IRON_INGOT, amount: "2-5", chance: 100}
+      - {type: XP, amount: 80, chance: 100}
+  warden_completion:
+    mode: CHANCE
+    entries:
+      - {type: XP, amount: 250, chance: 100}
+      - {type: MONEY, amount: "150-300", chance: 100}
+      - {type: ITEM, item: ECHO_SHARD, amount: "1-3", chance: 70}
+      - {type: ITEM, item: DIAMOND, amount: "1-4", chance: 60}
+      - {type: ITEMSADDER, item: "oblivox:warden_blade", fallback: NETHERITE_SWORD, amount: 1, chance: 4}
+      - {type: KEY, item: abyss_loot_key, amount: 1, chance: 15}
+  warden_nodeath:
+    mode: CHANCE
+    entries:
+      - {type: XP, amount: 150, chance: 100}
+      - {type: KEY, item: abyss_loot_key, amount: 1, chance: 50}
+  warden_boss:
+    mode: WEIGHTED
+    rolls: 2
+    entries:
+      - {type: ITEM, item: NETHERITE_SCRAP, amount: "1-2", weight: 30}
+      - {type: ITEM, item: ENCHANTED_GOLDEN_APPLE, amount: 1, weight: 10}
+      - {type: ITEMSADDER, item: "oblivox:warden_heart", fallback: HEART_OF_THE_SEA, amount: 1, weight: 5}
+      - {type: ITEM, item: EXPERIENCE_BOTTLE, amount: "8-16", weight: 55}
+  warden_chest:
+    mode: CHANCE
+    entries:
+      - {type: ITEM, item: GOLD_INGOT, amount: "3-8", chance: 100}
+      - {type: ITEM, item: AMETHYST_SHARD, amount: "4-12", chance: 80}
+      - {type: ITEM, item: DIAMOND, amount: "1-2", chance: 25}
+  warden_secret_chest:
+    mode: CHANCE
+    entries:
+      - {type: ITEM, item: DIAMOND, amount: "3-6", chance: 100}
+      - {type: ITEM, item: NETHERITE_INGOT, amount: 1, chance: 20}
+      - {type: KEY, item: abyss_loot_key, amount: 1, chance: 35}
+  warden_treasure:
+    mode: CHANCE
+    entries:
+      - {type: ITEM, item: EMERALD, amount: "6-14", chance: 100}
+      - {type: ITEM, item: GOLDEN_APPLE, amount: "1-2", chance: 60}
+      - {type: ITEM, item: ENCHANTED_BOOK, amount: 1, chance: 30}
+  dragon_completion:
+    mode: CHANCE
+    entries:
+      - {type: XP, amount: 600, chance: 100}
+      - {type: MONEY, amount: "400-800", chance: 100}
+      - {type: ITEM, item: END_CRYSTAL, amount: "1-2", chance: 50}
+      - {type: ITEM, item: ELYTRA, amount: 1, chance: 3}
+      - {type: KEY, item: dominion_loot_key, amount: 1, chance: 20}
+  dragon_boss:
+    mode: WEIGHTED
+    rolls: 2
+    entries:
+      - {type: ITEM, item: DRAGON_BREATH, amount: "2-6", weight: 40}
+      - {type: ITEM, item: SHULKER_SHELL, amount: "2-4", weight: 30}
+      - {type: ITEMSADDER, item: "oblivox:dominion_crown", fallback: DRAGON_HEAD, amount: 1, weight: 4}
+      - {type: ITEM, item: NETHERITE_INGOT, amount: "1-2", weight: 26}
+  dragon_legendary:
+    mode: CHANCE
+    entries:
+      - {type: ITEM, item: NETHERITE_INGOT, amount: "1-3", chance: 100}
+      - {type: ITEM, item: ENCHANTED_GOLDEN_APPLE, amount: "1-2", chance: 50}
+      - {type: ITEM, item: TOTEM_OF_UNDYING, amount: 1, chance: 25}
+      - {type: KEY, item: dominion_loot_key, amount: 1, chance: 40}
+  dragon_secret:
+    mode: CHANCE
+    entries:
+      - {type: ITEM, item: ELYTRA, amount: 1, chance: 8}
+      - {type: ITEM, item: DIAMOND_BLOCK, amount: "1-2", chance: 70}
+      - {type: KEY, item: divine_loot_key, amount: 1, chance: 2}
+  wave_reward:
+    mode: CHANCE
+    entries:
+      - {type: XP, amount: 40, chance: 100}
+      - {type: MONEY, amount: "20-60", chance: 100}
+  quest_daily:
+    mode: CHANCE
+    entries:
+      - {type: XP, amount: 120, chance: 100}
+      - {type: KEY, item: starter_key, amount: 1, chance: 100}
+  quest_weekly:
+    mode: CHANCE
+    entries:
+      - {type: XP, amount: 500, chance: 100}
+      - {type: KEY, item: warden_key, amount: 1, chance: 100}
+  quest_season:
+    mode: CHANCE
+    entries:
+      - {type: XP, amount: 1500, chance: 100}
+      - {type: KEY, item: dragon_key, amount: 1, chance: 100}
+  ach_small:
+    mode: CHANCE
+    entries:
+      - {type: XP, amount: 100, chance: 100}
+  ach_big:
+    mode: CHANCE
+    entries:
+      - {type: XP, amount: 400, chance: 100}
+      - {type: KEY, item: abyss_loot_key, amount: 1, chance: 100}
+  season_rank1:
+    mode: CHANCE
+    entries:
+      - {type: KEY, item: divine_loot_key, amount: 1, chance: 100}
+      - {type: XP, amount: 3000, chance: 100}
+  season_rank2:
+    mode: CHANCE
+    entries:
+      - {type: KEY, item: dominion_loot_key, amount: 2, chance: 100}
+  season_rank3:
+    mode: CHANCE
+    entries:
+      - {type: KEY, item: dominion_loot_key, amount: 1, chance: 100}

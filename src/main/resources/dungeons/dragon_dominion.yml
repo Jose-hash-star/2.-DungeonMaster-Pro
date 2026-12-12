@@ -1,0 +1,160 @@
+# ============================================================
+#  THE END - DRAGON'S DOMINION  -  plantilla incluida de DungeonMaster Pro (OblivoxDev)
+#  Tema: dimensión The End. Plataformas flotantes (suelo AIR + islas en "decor"), retos especiales y jefe final.
+#  100 % bloques vanilla, construida por código. MythicMobs/ModelEngine/ItemsAdder son opcionales (fallback vanilla incluido).
+#  Si un jugador cae al vacío es devuelto al último checkpoint.
+# ============================================================
+display-name: "<light_purple>The End - Dragon's Dominion"
+description:
+  - "<gray>Islas flotantes del End, desafíos especiales"
+  - "<gray>y un Soberano que domina el vacío."
+type: NORMAL
+enabled: true
+template: true
+icon: DRAGON_HEAD
+players: {min: 1, max: 5}
+default-difficulty: normal
+
+requirements:
+  permission: ""
+  key: dragon_key
+  key-mode: EACH
+  level: 0
+  cost: 0
+  cost-mode: EACH
+
+death:
+  mode: RESPAWN
+  respawn-at-checkpoint: true
+  revive-on-room-clear: true
+  penalty: {xp-percent: 0, money: 0}
+
+rewards:
+  completion: dragon_completion
+  chest-default: dragon_legendary
+  wave: wave_reward
+
+sequence:
+  mode: FIXED
+  corridor-length: 6
+  corridor-material: PURPUR_BLOCK
+  fixed: [landing, void_bridge, shulker_gauntlet, ender_trial, legendary_vault, dominion_checkpoint, dragon_arena]
+
+rooms:
+  landing:
+    type: ENTRANCE
+    size: [16, 6, 16]
+    materials: {floor: END_STONE, wall: PURPUR_BLOCK, ceiling: OBSIDIAN, door: CRYING_OBSIDIAN, light: OCHRE_FROGLIGHT}
+    objective: NONE
+    checkpoint: true
+    spawn: [8.5, 1, 8.5]
+    decor:
+      - {box: [6, 0, 6, 10, 0, 10], material: END_STONE_BRICKS}
+      - {box: [8, 1, 8, 8, 2, 8], material: PURPUR_PILLAR}
+
+  void_bridge:
+    type: COMBAT
+    size: [26, 8, 26]
+    materials: {floor: AIR, wall: PURPUR_BLOCK, ceiling: OBSIDIAN, door: CRYING_OBSIDIAN, light: OCHRE_FROGLIGHT}
+    objective: KILL_ALL
+    spawn: [2.5, 1, 14.5]
+    mobs:
+      - {entity: ENDERMAN, count: 3, points: [[11.5, 1, 11.5], [15.5, 1, 11.5], [13.5, 1, 15.5]]}
+      - {entity: ENDERMITE, count: 4, points: [[12.5, 1, 13.5], [14.5, 1, 13.5]]}
+    decor:                                       # islas flotantes y puentes
+      - {box: [0, 0, 13, 0, 0, 15], material: END_STONE_BRICKS}
+      - {box: [1, 0, 13, 9, 0, 15], material: END_STONE_BRICKS}
+      - {box: [9, 0, 9, 18, 0, 18], material: END_STONE}
+      - {box: [18, 0, 13, 26, 0, 15], material: END_STONE_BRICKS}
+      - {box: [27, 0, 13, 27, 0, 15], material: END_STONE_BRICKS}
+      - {box: [13, 1, 13, 13, 3, 13], material: PURPUR_PILLAR}
+
+  shulker_gauntlet:
+    type: COMBAT
+    size: [28, 9, 28]
+    materials: {floor: AIR, wall: PURPUR_BLOCK, ceiling: OBSIDIAN, door: CRYING_OBSIDIAN, light: OCHRE_FROGLIGHT}
+    objective: SURVIVE                            # reto especial: sobrevive 45 s a las oleadas del Vacío
+    survive-seconds: 45
+    survive-spawn-interval: 9
+    spawn: [2.5, 1, 15.5]
+    mobs:
+      - {entity: ENDERMAN, count: 1, points: [[9.5, 1, 12.5], [18.5, 1, 17.5]]}
+      - {entity: ENDERMITE, count: 3, points: [[9.5, 1, 17.5], [18.5, 1, 12.5]]}
+    decor:
+      - {box: [0, 0, 14, 0, 0, 16], material: END_STONE_BRICKS}
+      - {box: [1, 0, 14, 6, 0, 16], material: END_STONE_BRICKS}
+      - {box: [6, 0, 10, 13, 0, 20], material: END_STONE}
+      - {box: [13, 0, 14, 15, 0, 16], material: END_STONE_BRICKS}
+      - {box: [15, 0, 10, 22, 0, 20], material: END_STONE}
+      - {box: [22, 0, 14, 28, 0, 16], material: END_STONE_BRICKS}
+      - {box: [29, 0, 14, 29, 0, 16], material: END_STONE_BRICKS}
+      - {box: [14, 0, 1, 16, 0, 13], material: END_STONE_BRICKS}     # pasarela hacia la pared norte (pasadizo secreto)
+    secret:
+      room: chorus_secret
+      trigger: [17, 1, 2]
+      trigger-material: PURPUR_PILLAR
+
+  chorus_secret:
+    type: SECRET
+    size: [12, 6, 12]
+    materials: {floor: END_STONE, wall: PURPUR_BLOCK, ceiling: OBSIDIAN, light: OCHRE_FROGLIGHT}
+    objective: NONE
+    chests:
+      - {pos: [6, 1, 6], table: dragon_secret}
+    decor:
+      - {box: [5, 0, 5, 7, 0, 7], material: END_STONE_BRICKS}
+
+  ender_trial:
+    type: PUZZLE
+    size: [24, 8, 24]
+    materials: {floor: AIR, wall: PURPUR_BLOCK, ceiling: OBSIDIAN, door: CRYING_OBSIDIAN, light: OCHRE_FROGLIGHT}
+    objective: TRIGGERS                            # reto especial: activa las tres placas de las islas
+    trigger-material: POLISHED_BLACKSTONE_PRESSURE_PLATE
+    triggers: [[12, 1, 4], [12, 1, 21], [12, 1, 12]]
+    spawn: [2.5, 1, 13.5]
+    decor:
+      - {box: [0, 0, 12, 0, 0, 14], material: END_STONE_BRICKS}
+      - {box: [1, 0, 12, 9, 0, 14], material: END_STONE_BRICKS}
+      - {box: [9, 0, 9, 16, 0, 16], material: END_STONE}
+      - {box: [16, 0, 12, 24, 0, 14], material: END_STONE_BRICKS}
+      - {box: [25, 0, 12, 25, 0, 14], material: END_STONE_BRICKS}
+      - {box: [10, 0, 2, 15, 0, 6], material: END_STONE}
+      - {box: [12, 0, 6, 13, 0, 9], material: END_STONE_BRICKS}
+      - {box: [10, 0, 19, 15, 0, 23], material: END_STONE}
+      - {box: [12, 0, 16, 13, 0, 19], material: END_STONE_BRICKS}
+
+  legendary_vault:
+    type: TREASURE
+    size: [14, 6, 14]
+    materials: {floor: END_STONE_BRICKS, wall: PURPUR_BLOCK, ceiling: OBSIDIAN, door: CRYING_OBSIDIAN, light: OCHRE_FROGLIGHT}
+    objective: NONE
+    chests:
+      - {pos: [4, 1, 7], table: dragon_legendary}
+      - {pos: [11, 1, 7], table: dragon_legendary}
+    decor:
+      - {box: [6, 0, 6, 9, 0, 8], material: PURPUR_BLOCK}
+
+  dominion_checkpoint:
+    type: CHECKPOINT
+    size: [12, 5, 12]
+    materials: {floor: END_STONE_BRICKS, wall: PURPUR_BLOCK, ceiling: OBSIDIAN, door: CRYING_OBSIDIAN, light: OCHRE_FROGLIGHT}
+    objective: NONE
+    checkpoint: true
+
+  dragon_arena:
+    type: BOSS
+    size: [34, 14, 34]
+    materials: {floor: AIR, wall: PURPUR_BLOCK, ceiling: OBSIDIAN, light: OCHRE_FROGLIGHT}
+    objective: BOSS
+    boss: dominion_overlord
+    boss-pos: [18.5, 1, 18.5]
+    spawn: [4.5, 1, 18.5]
+    decor:
+      - {box: [0, 0, 17, 0, 0, 19], material: END_STONE_BRICKS}
+      - {box: [1, 0, 17, 3, 0, 19], material: END_STONE_BRICKS}
+      - {box: [3, 0, 3, 32, 0, 32], material: END_STONE}
+      - {box: [8, 1, 8, 8, 8, 8], material: PURPUR_PILLAR}
+      - {box: [8, 1, 27, 8, 8, 27], material: PURPUR_PILLAR}
+      - {box: [27, 1, 8, 27, 8, 8], material: PURPUR_PILLAR}
+      - {box: [27, 1, 27, 27, 8, 27], material: PURPUR_PILLAR}
+      - {box: [16, 0, 16, 21, 0, 21], material: END_STONE_BRICKS}
